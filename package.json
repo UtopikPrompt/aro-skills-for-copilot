@@ -1,0 +1,72 @@
+{
+  "name": "aro-skills-for-copilot",
+  "displayName": "Aro Skills for Copilot",
+  "description": "Reusable workflow skills for GitHub Copilot Chat.",
+  "version": "0.0.0",
+  "publisher": "UtopikPrompt",
+  "engines": {
+    "vscode": "^1.111.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "keywords": [
+    "copilot",
+    "agents",
+    "skills"
+  ],
+  "extensionDependencies": [
+    "GitHub.copilot-chat"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UtopikPrompt/aro-skills-for-copilot.git"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/validate.mjs",
+    "vscode:prepublish": "npm test && npm run lint",
+    "package": "vsce package"
+  },
+  "contributes": {
+    "chatSkills": [
+      {
+        "path": "./skills/agent-model-benchmark/SKILL.md"
+      },
+      {
+        "path": "./skills/container-display-operations/SKILL.md"
+      },
+      {
+        "path": "./skills/frontend-experience-quality/SKILL.md"
+      },
+      {
+        "path": "./skills/go-contract-validation/SKILL.md"
+      },
+      {
+        "path": "./skills/identity-failure-isolation/SKILL.md"
+      },
+      {
+        "path": "./skills/markdown-mermaid-delivery/SKILL.md"
+      },
+      {
+        "path": "./skills/progressive-investigation/SKILL.md"
+      },
+      {
+        "path": "./skills/project-assessment/SKILL.md"
+      },
+      {
+        "path": "./skills/release-contract-preflight/SKILL.md"
+      },
+      {
+        "path": "./skills/secure-development-bootstrap/SKILL.md"
+      },
+      {
+        "path": "./skills/specification-handoff/SKILL.md"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.1"
+  }
+}
