@@ -10,7 +10,7 @@ Use within the current agent's tool list and the user's authorized scope. This s
 ## Scope and Subject
 
 - The subject is the user-defined target. The active workspace is the default assessment subject/material boundary only when no other subject or scope is supplied; it is not a claim that external sources are connected or discoverable.
-- The orchestrator performs source-neutral intake through advisor-selected general read-only specialists. It must not create roles organized around external source families or imply automatic discovery of external sources. If no suitable read-only worker/tool exists for an affected area, mark that area UNKNOWN/NOT ASSESSED.
+- Aro performs source-neutral intake through advisor-selected general read-only specialists. It must not create roles organized around external source families or imply automatic discovery of external sources. If no suitable read-only worker/tool exists for an affected area, mark that area UNKNOWN/NOT ASSESSED.
 - Additional material is in scope only when the user explicitly names and authorizes it. Do not infer, discover, or add neighboring repositories, services, sites, records, or prior-run context. Request named material only when needed to resolve a stated evidence gap.
 - Record the subject, audiences, goal, rubric, approved material, exclusions, dimensions, and point-in-time boundaries before synthesis.
 - If no rubric is supplied, use a consistent framework covering health/readiness, architecture and technical quality, alignment with user-provided requirements, strengths, weaknesses, risks, gaps, and other dimensions relevant to the subject.
@@ -48,7 +48,7 @@ Use within the current agent's tool list and the user's authorized scope. This s
 ## Domain Selection
 
 - Choose domain dimensions from the subject and supplied material. Do not apply a fixed rubric or specialist chain by default beyond the general framework.
-- Select only relevant business, architecture, technical quality, product, or other general specialists through advisor-first routing. Invoke a rebuild specialist only for an explicit rebuild, migration, or roadmap request supported by evidence; otherwise omit rebuild analysis as NOT ASSESSED.
+- Select only relevant business, architecture, technical quality, product, or other general specialists through advisor-first selection. Invoke a rebuild specialist only for an explicit rebuild, migration, or roadmap request supported by evidence; otherwise omit rebuild analysis as NOT ASSESSED.
 
 - Business or policy subjects may assess goals, requirements, processes, responsibilities, stakeholder impact, and traceability.
 - Technical subjects may assess architecture, interfaces, data, security, reliability, scalability, maintainability, operations, testing, and delivery.

@@ -15,7 +15,7 @@ Use only within the current agent's tools and the user's authorized scope. This 
 3. Test schedule logic first: on/off boundaries, overnight intervals, timezone/daylight changes, missed checks/restarts and repeated invocations. Reuse existing tests instead of replacing the scheduler.
 4. Privileged containers, host socket/device mounts, display power, restarts, deployment and timezone changes need explicit authorization; do not add broad host access to hide permission errors.
 5. Bound authorized device checks and specify restoration. Preserve mounts, persistent data and working schedules; no firmware flashing or changes to unrelated devices.
-6. Return evidence, minimal proposal/authorized change, tests/lint and actual per-device checks. Local validation does not prove remote display operation; return Kubernetes/firmware scope to Orchestrator.
+6. Return evidence, minimal proposal/authorized change, tests/lint and actual per-device checks. Local validation does not prove remote display operation; return Kubernetes/firmware scope to Aro.
 
 ## Role Boundaries
 

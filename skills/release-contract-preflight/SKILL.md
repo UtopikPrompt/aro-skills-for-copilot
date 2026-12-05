@@ -15,7 +15,7 @@ Use only within the current agent's tools and the user's authorized scope. This 
 3. Verify published metadata through available read-only evidence. Recording a pulled digest is not proof of a reviewed digest match or provenance. Preserve the approved contract; do not silently strengthen or weaken it.
 4. Validate the exact reviewed artifact with its intended overlay/schema, image names and release context. A source-directory render does not prove equivalence to the published artifact. Request sanitized cluster/runner/Secret-reference evidence when unavailable.
 5. Confirm existing Namespace/PV/PVC/release ownership and binding before a proposed rollout. Retention is not backup or adoption permission; stored release manifests can affect ownership transitions. Never mutate retained storage to finish a release.
-6. Run configured tests/lint/render checks for authorized changes. Return Git mutations to Orchestrator for GovGitWorkflowAgent; rollout uses a separately authorized infrastructure worker. Only Orchestrator coordinates workers.
+6. Run configured tests/lint/render checks for authorized changes. Return Git mutations to Aro for GovGitWorkflowAgent; rollout uses a separately authorized infrastructure worker. Only Aro coordinates workers.
 7. Require bounded waits, dependency-aware sequencing, rollback prerequisites and ready/failed/blocked/not-run status for every requested workload from a rollout handoff. Inspect existing results before retrying ambiguous publication; stop on incompatible artifacts, ownership or missing prerequisites.
 8. Return the verified contract, unknowns, stage authorizations and checks actually run.
 
