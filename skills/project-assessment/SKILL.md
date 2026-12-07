@@ -67,7 +67,7 @@ Use document names and sections appropriate to the subject and audiences. Common
 - `readiness-and-roadmap.md`: readiness, priorities, proposed phases, gates, dependencies, and rollback or contingency only when relevant.
 - `audience-specific sections or documents`: tailored findings for executives, operators, engineers, owners, or other named audiences.
 
-The report package is content only unless Aro obtains explicit save authorization and confirmed write paths. Persistence belongs to `GovDocumentationSuiteGenerator`; this skill and assessment workers do not write or claim saved files.
+The report package is content only unless Aro obtains explicit save authorization and confirmed write paths. Persistence belongs to `Documentation Specialist`; this skill and assessment workers do not write or claim saved files.
 
 ## Finding Quality
 
