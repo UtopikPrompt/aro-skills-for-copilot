@@ -38,7 +38,16 @@
         "path": "./skills/container-display-operations/SKILL.md"
       },
       {
+        "path": "./skills/express-api/SKILL.md"
+      },
+      {
+        "path": "./skills/fastapi-api/SKILL.md"
+      },
+      {
         "path": "./skills/frontend-experience-quality/SKILL.md"
+      },
+      {
+        "path": "./skills/graphql-trpc-api/SKILL.md"
       },
       {
         "path": "./skills/go-contract-validation/SKILL.md"
@@ -60,6 +69,9 @@
       },
       {
         "path": "./skills/secure-development-bootstrap/SKILL.md"
+      },
+      {
+        "path": "./skills/spring-boot-api/SKILL.md"
       },
       {
         "path": "./skills/specification-handoff/SKILL.md"
