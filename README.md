@@ -1,14 +1,24 @@
 # Aro Skills for Copilot
 
-A standalone VS Code extension that publishes reusable GitHub Copilot skills.
+A native Agent Plugin containing reusable Agent Skills for GitHub Copilot.
 
 ## Structure
 
-- `skills/<name>/SKILL.md` - Contributed skill definitions.
-- Backend API skills provide framework-specific procedures for Express, FastAPI, GraphQL/tRPC, and Spring Boot.
-- `scripts/` - Validation and maintenance scripts.
-- `test/` - Tests for skill packages.
-- `docs/` - Skill catalog and usage documentation.
+- `plugin.json` — Agent Plugins 1.0 manifest.
+- `skills/<name>/SKILL.md` — portable skill definitions discovered by Agent
+  Plugin clients.
+- `scripts/` — plugin validation and maintenance scripts.
+- `test/` — skill and manifest tests.
+- `docs/` — skill catalog and usage documentation.
+
+Backend API skills provide framework-specific procedures for Express, FastAPI,
+GraphQL/tRPC, and Spring Boot.
+
+## Installation
+
+In VS Code, use **Chat: Install Plugin from Source** and select this repository
+or a local clone. For development, the repository can also be registered with
+the `chat.pluginLocations` setting.
 
 ## Development
 
@@ -16,5 +26,6 @@ A standalone VS Code extension that publishes reusable GitHub Copilot skills.
 npm install
 npm test
 npm run lint
-npm run package
 ```
+
+Release tags must match the version in `plugin.json`.
