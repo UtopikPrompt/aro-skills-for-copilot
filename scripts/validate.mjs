@@ -4,6 +4,7 @@ import path from "node:path";
 const pluginSchema = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 const manifest = JSON.parse(fs.readFileSync("plugin.json", "utf8"));
 const failures = [];
+const copilotIcon = manifest.extensions?.["com.github.copilot"]?.icon;
 const allowedManifestKeys = new Set([
   "$schema",
   "name",
@@ -26,6 +27,18 @@ if (!/^(?!.*(?:--|\.\.))[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/.test(manifest.name ??
 for (const key of Object.keys(manifest)) {
   if (!allowedManifestKeys.has(key)) {
     failures.push(`Unsupported plugin.json field: ${key}`);
+  }
+}
+if (typeof copilotIcon !== "string" || !copilotIcon.startsWith("./")) {
+  failures.push("Copilot extension icon must be a plugin-relative path");
+} else {
+  const iconPath = path.resolve(copilotIcon);
+  if (
+    iconPath !== path.resolve("com.github.copilot/icon.png") ||
+    !fs.existsSync(iconPath) ||
+    !fs.statSync(iconPath).isFile()
+  ) {
+    failures.push("Copilot extension icon is missing or does not use the standard Aro path");
   }
 }
 

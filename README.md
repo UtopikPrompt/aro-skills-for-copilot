@@ -5,6 +5,7 @@ A native Agent Plugin containing reusable Agent Skills for GitHub Copilot.
 ## Structure
 
 - `plugin.json` — Agent Plugins 1.0 manifest.
+- `com.github.copilot/icon.png` — Copilot plugin icon.
 - `skills/<name>/SKILL.md` — portable skill definitions discovered by Agent
   Plugin clients.
 - `scripts/` — plugin validation and maintenance scripts.
