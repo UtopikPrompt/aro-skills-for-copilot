@@ -10,7 +10,10 @@ description: Investigate a code or configuration problem from a concrete anchor
 Use only within the current agent's tools and the user's authorized scope. This skill never grants delegation, execution, publication or infrastructure permissions. If a necessary tool or approval is missing, report the specific blocker.
 
 ## Efficiency — Progressive Deepening
-- Always begin with the cheapest action that can answer the question: a quick `grep_search` / `file_search`, a targeted read of only the relevant lines, or a read-only `get_errors` diagnostic pass.
+- Begin with the cheapest action that can identify the relevant files or regions: a quick `grep_search` / `file_search`, directory listing, or read-only `get_errors` diagnostic pass.
+- Read a small task-relevant file completely in one pass when it fits cleanly in a normal read without truncation.
+- For large files, use search to locate relevant regions, then read broad, coherent ranges with enough surrounding context to understand the relevant control flow, contracts, and tests. Batch independent reads when possible.
+- Avoid serial tiny reads and repeated rereading of the same fragment. Reread only when new evidence or an edit requires it.
 - Form a hypothesis from that cheap evidence before committing to anything expensive.
 - Escalate to commands or authorized edits only when local evidence requires them. Do not delegate or request unavailable web tools.
 - Keep edits scoped and run the cheapest focused validation. Report unavailable tools and unrun checks explicitly; never invent evidence.

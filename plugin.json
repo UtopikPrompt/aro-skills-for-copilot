@@ -4,5 +4,10 @@
   "version": "0.0.0",
   "description": "Reusable workflow skills for GitHub Copilot.",
   "repository": "https://github.com/UtopikPrompt/aro-skills-for-copilot",
-  "keywords": ["copilot", "skills", "workflows"]
+  "keywords": ["copilot", "skills", "workflows"],
+  "extensions": {
+    "com.github.copilot": {
+      "icon": "./com.github.copilot/icon.png"
+    }
+  }
 }

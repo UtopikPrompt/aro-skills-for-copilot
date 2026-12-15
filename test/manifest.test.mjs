@@ -32,6 +32,19 @@ test("backend API framework skills are discovered", () => {
   }
 });
 
+test("progressive investigation uses coherent file reads", () => {
+  const source = fs.readFileSync(
+    path.join("skills", "progressive-investigation", "SKILL.md"),
+    "utf8",
+  ).replace(/\s+/g, " ");
+
+  assert.match(source, /Read a small task-relevant file completely in one pass/);
+  assert.match(source, /For large files, use search to locate relevant regions/);
+  assert.match(source, /read broad, coherent ranges with enough surrounding context/);
+  assert.match(source, /Batch independent reads when possible/);
+  assert.match(source, /Avoid serial tiny reads and repeated rereading of the same fragment/);
+});
+
 test("plugin manifest uses the Agent Plugins 1.0 schema", () => {
   assert.equal(
     manifest.$schema,
@@ -40,6 +53,11 @@ test("plugin manifest uses the Agent Plugins 1.0 schema", () => {
   assert.equal(manifest.name, "aro-skills");
   assert.equal(manifest.description, "Reusable workflow skills for GitHub Copilot.");
   assert.equal(packageManifest.version, manifest.version);
+  assert.equal(
+    manifest.extensions?.["com.github.copilot"]?.icon,
+    "./com.github.copilot/icon.png",
+  );
+  assert.ok(fs.statSync("com.github.copilot/icon.png").isFile());
 });
 
 test("tooling does not restore VS Code extension or Marketplace publication", () => {
