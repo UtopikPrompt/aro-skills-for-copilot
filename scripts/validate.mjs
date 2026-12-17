@@ -3,8 +3,30 @@ import path from "node:path";
 
 const pluginSchema = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 const manifest = JSON.parse(fs.readFileSync("plugin.json", "utf8"));
+const packageManifest = JSON.parse(fs.readFileSync("package.json", "utf8"));
+const packageLock = JSON.parse(fs.readFileSync("package-lock.json", "utf8"));
 const failures = [];
 const copilotIcon = manifest.extensions?.["com.github.copilot"]?.icon;
+const semverPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
+
+if (!semverPattern.test(manifest.version ?? "")) failures.push("plugin.json version must be exact SemVer.");
+if (!semverPattern.test(packageManifest.version ?? "")) failures.push("package.json version must be exact SemVer.");
+if (manifest.version !== packageManifest.version) {
+  failures.push(`plugin.json version ${manifest.version} does not match package.json version ${packageManifest.version}.`);
+}
+if (packageLock.version !== packageManifest.version) {
+  failures.push(`package-lock.json version ${packageLock.version} does not match package.json version ${packageManifest.version}.`);
+}
+if (packageLock.packages?.[""]?.version !== packageManifest.version) {
+  failures.push("package-lock.json root package version does not match package.json version.");
+}
+
+if (process.env.RELEASE_TAG) {
+  const expectedTag = `v${manifest.version}`;
+  if (!/^v/.test(process.env.RELEASE_TAG) || process.env.RELEASE_TAG !== expectedTag) {
+    failures.push(`Release tag ${process.env.RELEASE_TAG} must exactly match ${expectedTag}.`);
+  }
+}
 const allowedManifestKeys = new Set([
   "$schema",
   "name",

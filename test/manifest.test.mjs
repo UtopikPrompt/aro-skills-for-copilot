@@ -5,6 +5,7 @@ import path from "node:path";
 
 const manifest = JSON.parse(fs.readFileSync("plugin.json", "utf8"));
 const packageManifest = JSON.parse(fs.readFileSync("package.json", "utf8"));
+const packageLock = JSON.parse(fs.readFileSync("package-lock.json", "utf8"));
 const readme = fs.readFileSync("README.md", "utf8");
 const skillDirectories = fs.readdirSync("skills", { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
@@ -58,6 +59,12 @@ test("plugin manifest uses the Agent Plugins 1.0 schema", () => {
     "./com.github.copilot/icon.png",
   );
   assert.ok(fs.statSync("com.github.copilot/icon.png").isFile());
+});
+
+test("plugin, package, and lock versions are consistent", () => {
+  assert.equal(packageManifest.version, manifest.version);
+  assert.equal(packageLock.version, manifest.version);
+  assert.equal(packageLock.packages[""].version, manifest.version);
 });
 
 test("tooling does not restore VS Code extension or Marketplace publication", () => {
