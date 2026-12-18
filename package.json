@@ -1,7 +1,7 @@
 {
   "name": "aro-skills-for-copilot",
   "description": "Tooling and tests for the Aro reusable skills Agent Plugin.",
-  "version": "0.0.0",
+  "version": "0.0.6",
   "private": true,
   "repository": {
     "type": "git",

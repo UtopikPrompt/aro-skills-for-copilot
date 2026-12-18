@@ -1,10 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aro-skills",
-  "version": "0.0.0",
+  "version": "0.0.6",
   "description": "Reusable workflow skills for GitHub Copilot.",
   "repository": "https://github.com/UtopikPrompt/aro-skills-for-copilot",
-  "keywords": ["copilot", "skills", "workflows"],
+  "keywords": [
+    "copilot",
+    "skills",
+    "workflows"
+  ],
   "extensions": {
     "com.github.copilot": {
       "icon": "./com.github.copilot/icon.png"
