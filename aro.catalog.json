@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceType": "skill",
+  "topK": 10,
+  "lazyLoad": true,
+  "compatibility": {
+    "aroManagement": ">=0.1.9",
+    "contractVersion": "1.0.0"
+  },
+  "resources": [
+    {
+      "id": "agent-model-benchmark",
+      "name": "agent-model-benchmark",
+      "description": "Compare explicitly selected models using paired read-only trials with fixed rubrics and verified runtime usage telemetry.",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/agent-model-benchmark/SKILL.md"
+    },
+    {
+      "id": "container-display-operations",
+      "name": "container-display-operations",
+      "description": "Investigate containerized display scheduling and host/device",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/container-display-operations/SKILL.md"
+    },
+    {
+      "id": "express-api",
+      "name": "express-api",
+      "description": "Use for Node.js Express API work involving routes, middleware, request validation, authorization, error handling, and persistence integration.",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/express-api/SKILL.md"
+    },
+    {
+      "id": "fastapi-api",
+      "name": "fastapi-api",
+      "description": "Use for Python FastAPI API work involving routes, Pydantic models, dependency injection, validation, authorization, and OpenAPI behavior.",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/fastapi-api/SKILL.md"
+    },
+    {
+      "id": "frontend-experience-quality",
+      "name": "frontend-experience-quality",
+      "description": "Apply responsive layout, design-system consistency and functional",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/frontend-experience-quality/SKILL.md"
+    },
+    {
+      "id": "go-contract-validation",
+      "name": "go-contract-validation",
+      "description": "Validate Go interfaces, provider adapters and lifecycle behavior",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/go-contract-validation/SKILL.md"
+    },
+    {
+      "id": "graphql-trpc-api",
+      "name": "graphql-trpc-api",
+      "description": "Use for GraphQL schema/resolver work or tRPC routers, procedures, validation, and type-generation in an existing API.",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/graphql-trpc-api/SKILL.md"
+    },
+    {
+      "id": "identity-failure-isolation",
+      "name": "identity-failure-isolation",
+      "description": "Diagnose CI authentication and authorization failures using",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/identity-failure-isolation/SKILL.md"
+    },
+    {
+      "id": "markdown-mermaid-delivery",
+      "name": "markdown-mermaid-delivery",
+      "description": "Produce native Markdown and readable Mermaid diagrams with honest",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/markdown-mermaid-delivery/SKILL.md"
+    },
+    {
+      "id": "progressive-investigation",
+      "name": "progressive-investigation",
+      "description": "Investigate a code or configuration problem from a concrete anchor",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/progressive-investigation/SKILL.md"
+    },
+    {
+      "id": "project-assessment",
+      "name": "project-assessment",
+      "description": "\"Shared procedure for a general, evidence-linked assessment of a user-defined subject across health/readiness, architecture and technical quality, requirements alignment, and other relevant dimensions, with visible uncertainty and audience-specific reports.\"",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/project-assessment/SKILL.md"
+    },
+    {
+      "id": "release-contract-preflight",
+      "name": "release-contract-preflight",
+      "description": "Verify release artifacts, provenance, overlays, storage ownership,",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/release-contract-preflight/SKILL.md"
+    },
+    {
+      "id": "secure-development-bootstrap",
+      "name": "secure-development-bootstrap",
+      "description": "Inspect and validate development environment setup across local",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/secure-development-bootstrap/SKILL.md"
+    },
+    {
+      "id": "specification-handoff",
+      "name": "specification-handoff",
+      "description": "Turn approved specifications into a portable implementation handoff",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/specification-handoff/SKILL.md"
+    },
+    {
+      "id": "spring-boot-api",
+      "name": "spring-boot-api",
+      "description": "Use for Spring Boot API work involving controllers, request validation, dependency injection, transactions, security, and error handling.",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/spring-boot-api/SKILL.md"
+    },
+    {
+      "id": "technical-diagram-delivery",
+      "name": "technical-diagram-delivery",
+      "description": "Select, author, render, validate, and deliver technical diagrams",
+      "version": "0.0.7",
+      "compatibility": "github-copilot-plugin-1.0",
+      "definitionUri": "./skills/technical-diagram-delivery/SKILL.md"
+    }
+  ]
+}

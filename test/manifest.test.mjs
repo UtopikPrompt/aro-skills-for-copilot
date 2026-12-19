@@ -9,6 +9,7 @@ const manifest = JSON.parse(fs.readFileSync("plugin.json", "utf8"));
 const packageManifest = JSON.parse(fs.readFileSync("package.json", "utf8"));
 const packageLock = JSON.parse(fs.readFileSync("package-lock.json", "utf8"));
 const readme = fs.readFileSync("README.md", "utf8");
+const aroCatalog = JSON.parse(fs.readFileSync("aro.catalog.json", "utf8"));
 const skillDirectories = fs.readdirSync("skills", { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name);
@@ -59,6 +60,24 @@ test("every skill safely reassesses unexpected worktree changes", () => {
     assert.match(source, /Continue only where intended edits remain non-overlapping and unambiguous/i, `Missing safe-continuation boundary in ${skillPath}`);
     assert.match(source, /stop and report the affected files plus the smallest decision needed/i, `Missing conflict stop in ${skillPath}`);
   }
+});
+
+test("governed catalog compatibility is lazy and bounded", () => {
+  assert.equal(aroCatalog.resourceType, "skill");
+  assert.equal(aroCatalog.topK, 10);
+  assert.equal(aroCatalog.lazyLoad, true);
+  assert.equal(aroCatalog.resources.length, skillPaths.length);
+  for (const resource of aroCatalog.resources) {
+    assert.equal(resource.version, manifest.version);
+    assert.equal(resource.compatibility, "github-copilot-plugin-1.0");
+    assert.match(resource.definitionUri, /^\.\/skills\/.+\/SKILL\.md$/);
+  }
+  const scale = Array.from({ length: 3000 }, (_, index) => ({
+    id: `skill-${index}`,
+    description: index === 2999 ? "security isolation evidence" : "workflow",
+  }));
+  const discovered = scale.filter((resource) => resource.description.includes("security")).slice(0, aroCatalog.topK);
+  assert.equal(discovered.length, 1);
 });
 
 test("plugin manifest uses the Agent Plugins 1.0 schema", () => {

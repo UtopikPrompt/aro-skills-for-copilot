@@ -7,6 +7,7 @@ const packageManifest = JSON.parse(fs.readFileSync("package.json", "utf8"));
 const packageLock = JSON.parse(fs.readFileSync("package-lock.json", "utf8"));
 const failures = [];
 const copilotIcon = manifest.extensions?.["com.github.copilot"]?.icon;
+const catalog = JSON.parse(fs.readFileSync("aro.catalog.json", "utf8"));
 const semverPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 
 if (!semverPattern.test(manifest.version ?? "")) failures.push("plugin.json version must be exact SemVer.");
@@ -87,6 +88,12 @@ for (const skillDirectory of skills) {
 }
 
 if (skills.length === 0) failures.push("No skills found in skills/");
+if (catalog.schemaVersion !== "1.0.0") failures.push("Catalog schemaVersion must be 1.0.0");
+if (catalog.resourceType !== "skill") failures.push("Catalog resourceType must be skill");
+if (catalog.topK !== 10 || catalog.lazyLoad !== true) failures.push("Catalog discovery must use lazy top-k=10");
+if (!Array.isArray(catalog.resources) || catalog.resources.length !== skills.length) {
+  failures.push("Catalog resources must cover every skill manifest");
+}
 
 if (failures.length > 0) {
   for (const failure of failures) console.error(failure);
