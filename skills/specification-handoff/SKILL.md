@@ -9,6 +9,12 @@ description: Turn approved specifications into a portable implementation handoff
 
 Use only within the current agent's tools and the user's authorized scope. This skill never grants delegation, execution, publication or infrastructure permissions. If a necessary tool or approval is missing, report the specific blocker.
 
+## Unexpected Worktree Changes
+
+- Treat unexpected file/worktree changes—including staged, unstaged, untracked, and newly appearing edits—as possibly manual user changes or parallel-session changes; never infer agent error.
+- Re-inspect current status and diffs and reassess the intended scope before continuing. Preserve unrelated work; never overwrite, revert, reset, restore, clean, or otherwise discard unknown work.
+- Continue only where intended edits remain non-overlapping and unambiguous. On a genuine conflict, stop and report the affected files plus the smallest decision needed.
+
 ## Specification To Code Handoff
 1. Read the actual documentation layout, decision lifecycle and approved source of truth. Distinguish accepted, proposed and unknown statements; never promote a proposal automatically.
 2. Establish intended target component/repository and artifact type. Documentation-only scope permits records/prompts, not sibling code, scaffolding, commits or deployments.

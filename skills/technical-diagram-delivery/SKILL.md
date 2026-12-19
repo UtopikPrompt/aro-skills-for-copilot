@@ -10,6 +10,12 @@ Use only within the current agent's tools and the user's authorized scope. This
 skill does not grant package installation, binary download, publication, or
 external conversion permissions.
 
+## Unexpected Worktree Changes
+
+- Treat unexpected file/worktree changes—including staged, unstaged, untracked, and newly appearing edits—as possibly manual user changes or parallel-session changes; never infer agent error.
+- Re-inspect current status and diffs and reassess the intended scope before continuing. Preserve unrelated work; never overwrite, revert, reset, restore, clean, or otherwise discard unknown work.
+- Continue only where intended edits remain non-overlapping and unambiguous. On a genuine conflict, stop and report the affected files plus the smallest decision needed.
+
 ## Default Behavior
 
 - With no explicit format, use a fenced Mermaid block in Markdown.

@@ -15,6 +15,15 @@ A native Agent Plugin containing reusable Agent Skills for GitHub Copilot.
 Backend API skills provide framework-specific procedures for Express, FastAPI,
 GraphQL/tRPC, and Spring Boot.
 
+## Unexpected changes are preserved
+
+Skills treat unexpected file/worktree changes—including staged, unstaged,
+untracked, and newly appearing edits—as potentially manual user changes or
+parallel-session changes, not as evidence of agent error. Before continuing,
+the active worker must re-inspect status and diffs, reassess scope, and preserve
+unrelated work. It may continue only on non-overlapping, unambiguous intended
+edits and must stop on a genuine conflict.
+
 ## Installation
 
 Agent Plugins are distributed as source directories, not as VS Code extensions

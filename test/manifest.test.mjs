@@ -48,6 +48,19 @@ test("progressive investigation uses coherent file reads", () => {
   assert.match(source, /Avoid serial tiny reads and repeated rereading of the same fragment/);
 });
 
+test("every skill safely reassesses unexpected worktree changes", () => {
+  for (const skillPath of skillPaths) {
+    const source = fs.readFileSync(skillPath, "utf8").replace(/\s+/g, " ");
+    assert.match(source, /Treat unexpected file\/worktree changes/i, `Missing unexpected-change diagnosis in ${skillPath}`);
+    assert.match(source, /manual user changes or parallel-session changes/i, `Missing benign-cause guidance in ${skillPath}`);
+    assert.match(source, /never infer agent error/i, `Missing agent-error prohibition in ${skillPath}`);
+    assert.match(source, /Re-inspect current status and diffs and reassess the intended scope/i, `Missing scope reassessment in ${skillPath}`);
+    assert.match(source, /Preserve unrelated work; never overwrite, revert, reset, restore, clean, or otherwise discard unknown work/i, `Missing preservation contract in ${skillPath}`);
+    assert.match(source, /Continue only where intended edits remain non-overlapping and unambiguous/i, `Missing safe-continuation boundary in ${skillPath}`);
+    assert.match(source, /stop and report the affected files plus the smallest decision needed/i, `Missing conflict stop in ${skillPath}`);
+  }
+});
+
 test("plugin manifest uses the Agent Plugins 1.0 schema", () => {
   assert.equal(
     manifest.$schema,

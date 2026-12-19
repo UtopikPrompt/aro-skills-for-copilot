@@ -9,6 +9,12 @@ disable-model-invocation: true
 
 Run a small, reproducible comparison for one or more explicitly supplied agents or roles. Do not edit agent definitions or change user settings. Do not benchmark beyond the approved scope.
 
+## Unexpected Worktree Changes
+
+- Treat unexpected file/worktree changes—including staged, unstaged, untracked, and newly appearing edits—as possibly manual user changes or parallel-session changes; never infer agent error.
+- Re-inspect current status and diffs and reassess the intended scope before continuing. Preserve unrelated work; never overwrite, revert, reset, restore, clean, or otherwise discard unknown work.
+- Continue only where intended edits remain non-overlapping and unambiguous. On a genuine conflict, stop and report the affected files plus the smallest decision needed.
+
 ## Required Setup
 
 1. Record the benchmark purpose, requested roles or agent names, exact model IDs, task prompt, expected output, rubric, trial count, tool restrictions, and authorization boundary.

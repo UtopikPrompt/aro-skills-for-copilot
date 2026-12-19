@@ -9,6 +9,12 @@ description: Inspect and validate development environment setup across local
 
 Use only within the current agent's tools and the user's authorized scope. This skill never grants delegation, execution, publication or infrastructure permissions. If a necessary tool or approval is missing, report the specific blocker.
 
+## Unexpected Worktree Changes
+
+- Treat unexpected file/worktree changes—including staged, unstaged, untracked, and newly appearing edits—as possibly manual user changes or parallel-session changes; never infer agent error.
+- Re-inspect current status and diffs and reassess the intended scope before continuing. Preserve unrelated work; never overwrite, revert, reset, restore, clean, or otherwise discard unknown work.
+- Continue only where intended edits remain non-overlapping and unambiguous. On a genuine conflict, stop and report the affected files plus the smallest decision needed.
+
 ## Secure Development Bootstrap
 1. Establish OS/shell and host, remote host, container or Codespace execution location. Inspect setup hooks and existing config conventions before choosing commands or paths.
 2. Read the actual config schema and sanitized examples; preserve supported profile names/parsing and use structured JSON/YAML parsers rather than shell substitutions for structured data.

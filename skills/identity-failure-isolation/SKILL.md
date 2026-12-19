@@ -9,6 +9,12 @@ description: Diagnose CI authentication and authorization failures using
 
 Use only within the current agent's tools and the user's authorized scope. This skill never grants delegation, execution, publication or infrastructure permissions. If a necessary tool or approval is missing, report the specific blocker.
 
+## Unexpected Worktree Changes
+
+- Treat unexpected file/worktree changes—including staged, unstaged, untracked, and newly appearing edits—as possibly manual user changes or parallel-session changes; never infer agent error.
+- Re-inspect current status and diffs and reassess the intended scope before continuing. Preserve unrelated work; never overwrite, revert, reset, restore, clean, or otherwise discard unknown work.
+- Continue only where intended edits remain non-overlapping and unambiguous. On a genuine conflict, stop and report the affected files plus the smallest decision needed.
+
 ## Identity Failure Isolation
 1. Collect sanitized failing-step evidence, workflow revision, repository/environment, credential type and intended trust. HTTP status alone does not identify a failed layer.
 2. Verify effective workflow/job permissions and credential-request capability before inspecting downstream application code.

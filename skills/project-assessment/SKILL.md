@@ -7,6 +7,12 @@ description: "Shared procedure for a general, evidence-linked assessment of a us
 
 Use within the current agent's tool list and the user's authorized scope. This skill never grants tools, delegation, writes, source access, or authorization.
 
+## Unexpected Worktree Changes
+
+- Treat unexpected file/worktree changes—including staged, unstaged, untracked, and newly appearing edits—as possibly manual user changes or parallel-session changes; never infer agent error.
+- Re-inspect current status and diffs and reassess the intended scope before continuing. Preserve unrelated work; never overwrite, revert, reset, restore, clean, or otherwise discard unknown work.
+- Continue only where intended edits remain non-overlapping and unambiguous. On a genuine conflict, stop and report the affected files plus the smallest decision needed.
+
 ## Scope and Subject
 
 - The subject is the user-defined target. The active workspace is the default assessment subject/material boundary only when no other subject or scope is supplied; it is not a claim that external sources are connected or discoverable.
