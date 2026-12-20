@@ -97,8 +97,14 @@ if (!Array.isArray(catalog.tools) || catalog.tools.length !== 0) {
 }
 if (catalog.migration?.automaticActivation !== "removed"
   || catalog.migration?.directMutation !== "removed"
-  || catalog.migration?.proposalApplication !== "requires-explicit-human-and-release-gates") {
-  failures.push("Catalog migration metadata must remove automatic/direct activation");
+  || catalog.migration?.proposalApplication !== "requires-explicit-human-and-release-gates"
+  || catalog.migration?.compatibilityWindow !== "current-supported-contract"
+  || catalog.migration?.newActivation !== "restricted"
+  || catalog.migration?.retirementStatus !== "pending"
+  || catalog.migration?.retirementApproval !== "required"
+  || catalog.migration?.withdrawal !== "old-artifacts-withdrawn-only-after-retirement-approval"
+  || catalog.migration?.monitoring !== "required") {
+  failures.push("Catalog migration metadata must remove automatic/direct activation and preserve retirement controls");
 }
 if (!Array.isArray(catalog.resources) || catalog.resources.length !== skills.length) {
   failures.push("Catalog resources must cover every skill manifest");
