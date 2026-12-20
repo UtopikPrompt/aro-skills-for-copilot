@@ -91,6 +91,15 @@ if (skills.length === 0) failures.push("No skills found in skills/");
 if (catalog.schemaVersion !== "1.0.0") failures.push("Catalog schemaVersion must be 1.0.0");
 if (catalog.resourceType !== "skill") failures.push("Catalog resourceType must be skill");
 if (catalog.topK !== 10 || catalog.lazyLoad !== true) failures.push("Catalog discovery must use lazy top-k=10");
+if (catalog.activation !== "discovery-only") failures.push("Catalog activation must remain discovery-only");
+if (!Array.isArray(catalog.tools) || catalog.tools.length !== 0) {
+  failures.push("Skill catalog discovery metadata must remain tool-free");
+}
+if (catalog.migration?.automaticActivation !== "removed"
+  || catalog.migration?.directMutation !== "removed"
+  || catalog.migration?.proposalApplication !== "requires-explicit-human-and-release-gates") {
+  failures.push("Catalog migration metadata must remove automatic/direct activation");
+}
 if (!Array.isArray(catalog.resources) || catalog.resources.length !== skills.length) {
   failures.push("Catalog resources must cover every skill manifest");
 }
