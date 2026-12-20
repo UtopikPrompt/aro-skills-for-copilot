@@ -64,9 +64,14 @@ test("every skill safely reassesses unexpected worktree changes", () => {
 
 test("governed catalog compatibility is lazy and bounded", () => {
   assert.equal(aroCatalog.resourceType, "skill");
-  assert.equal(aroCatalog.topK, 10);
+  assert.equal(aroCatalog.topK, 5);
   assert.equal(aroCatalog.lazyLoad, true);
   assert.equal(aroCatalog.activation, "discovery-only");
+  assert.equal(aroCatalog.contractLifecycle.state, "compatible");
+  assert.deepEqual(aroCatalog.contractLifecycle.states, [
+    "announced", "compatible", "restricted", "retired", "withdrawn",
+  ]);
+  assert.equal(aroCatalog.contractLifecycle.compatibility, "preserved");
   assert.deepEqual(aroCatalog.tools, []);
   assert.equal(aroCatalog.migration.automaticActivation, "removed");
   assert.equal(aroCatalog.migration.directMutation, "removed");

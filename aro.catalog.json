@@ -1,9 +1,21 @@
 {
   "schemaVersion": "1.0.0",
   "resourceType": "skill",
-  "topK": 10,
+  "topK": 5,
   "lazyLoad": true,
   "activation": "discovery-only",
+  "contractLifecycle": {
+    "state": "compatible",
+    "states": [
+      "announced",
+      "compatible",
+      "restricted",
+      "retired",
+      "withdrawn"
+    ],
+    "compatibility": "preserved",
+    "legacyTopK": "read-warn-clamp"
+  },
   "tools": [],
   "migration": {
     "automaticActivation": "removed",

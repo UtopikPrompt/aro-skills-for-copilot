@@ -8,7 +8,7 @@ resource handoff.
 
 ## Readiness
 
-- The skill catalog remains discovery-only and top-k=10.
+- The skill catalog remains discovery-only and top-k=5 with forward-only lifecycle metadata.
 - The catalog tools list remains empty.
 - 3,000-resource scale evidence remains bounded.
 - Migration metadata removes automatic activation and direct mutation.

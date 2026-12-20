@@ -90,8 +90,15 @@ for (const skillDirectory of skills) {
 if (skills.length === 0) failures.push("No skills found in skills/");
 if (catalog.schemaVersion !== "1.0.0") failures.push("Catalog schemaVersion must be 1.0.0");
 if (catalog.resourceType !== "skill") failures.push("Catalog resourceType must be skill");
-if (catalog.topK !== 10 || catalog.lazyLoad !== true) failures.push("Catalog discovery must use lazy top-k=10");
+if (catalog.topK !== 5 || catalog.lazyLoad !== true) failures.push("Catalog discovery must use lazy top-k=5");
 if (catalog.activation !== "discovery-only") failures.push("Catalog activation must remain discovery-only");
+if (catalog.contractLifecycle?.state !== "compatible"
+  || catalog.contractLifecycle?.compatibility !== "preserved"
+  || catalog.contractLifecycle?.legacyTopK !== "read-warn-clamp"
+  || JSON.stringify(catalog.contractLifecycle?.states)
+    !== JSON.stringify(["announced", "compatible", "restricted", "retired", "withdrawn"])) {
+  failures.push("Catalog contract lifecycle metadata must be exact and compatibility-preserving");
+}
 if (!Array.isArray(catalog.tools) || catalog.tools.length !== 0) {
   failures.push("Skill catalog discovery metadata must remain tool-free");
 }
