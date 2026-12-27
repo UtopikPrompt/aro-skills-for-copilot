@@ -9,7 +9,7 @@ A native Agent Plugin containing reusable Agent Skills for GitHub Copilot.
 - `skills/<name>/SKILL.md` — portable skill definitions discovered by Agent
   Plugin clients.
 - `scripts/` — plugin validation and maintenance scripts.
-- `test/` — skill and manifest tests.
+- `test/` — Node built-in validator and skill inventory tests.
 - `docs/` — skill catalog and usage documentation.
 
 Backend API skills provide framework-specific procedures for Express, FastAPI,
@@ -84,7 +84,7 @@ the current package version when no version is supplied. It synchronizes
 ```powershell
 npm install
 npm test
-npm run lint
+npm run validate
 ```
 
 Release tags, when used, must match the version in `plugin.json`.
